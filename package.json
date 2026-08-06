@@ -1,0 +1,13 @@
+{
+  "name": "swod-relay",
+  "version": "1.0.0",
+  "description": "Stay With Our Dates 专属联机中继服务器（零依赖 Node，支持 WebSocket 部署）",
+  "main": "swod-relay.js",
+  "scripts": {
+    "start": "node swod-relay.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "private": true
+}

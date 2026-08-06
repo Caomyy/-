@@ -1,0 +1,18 @@
+# 一键部署到 Render（免费 Web Service，原生支持 WebSocket / wss）
+# 用法：
+#   1. 把本目录（含 swod-relay.js / package.json）推到 GitHub 仓库
+#   2. render.com -> New -> Web Service -> 连仓库 -> 选本文件所在的目录
+#   3. Render 会自动用本配置：免费 plan、startCommand 跑 node、并注入 PORT 环境变量
+#   4. 部署完成后会得到 https://xxx.onrender.com —— 游戏里填 wss://xxx.onrender.com 即可（注意用 wss:// 不是 https://）
+services:
+  - type: web
+    name: swod-relay
+    runtime: node
+    plan: free
+    region: sin1            # 新加坡节点，靠近国内，延迟更低（可选 oregon/frankfurt）
+    buildCommand: "echo skip-build"
+    startCommand: "node swod-relay.js"
+    healthCheckPath: "/ping"
+    envVars:
+      - key: PORT
+        sync: false
